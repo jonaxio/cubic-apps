@@ -1,0 +1,50 @@
+{
+  "zip_bytes": 201298,
+  "zip_sha256": "2869084af82105f06ccae81c4e63477afbb8d9c4fabaf6ddbd7c9d40e4a47ad2",
+  "runtime": {
+    "main.lua": {
+      "bytes": 32493,
+      "sha256": "010d0ad1e16e95406c7723b3c0f17f22f263eb088b611ed7aac24d827dc3ab43"
+    },
+    "app.info": {
+      "bytes": 371,
+      "sha256": "d8360f5ae5e69cc42f34a47e46636882593ee2952852587ee7e8f30b99c03108"
+    },
+    "info.html": {
+      "bytes": 2095,
+      "sha256": "1baff44bbf569b3aa67cb83f38655591073118c6935d77057154e7d185c29f00"
+    },
+    "main.png": {
+      "bytes": 14458,
+      "sha256": "065b07c3c895d3b279e32b890a35515def2cbe8ce17b2c0aba07216674e35400"
+    },
+    "settings.html": {
+      "bytes": 11496,
+      "sha256": "78a9686cb19e3d21e271a3a0b5e0267317057956a8fdd71c92f04dd907fc5bd0"
+    },
+    "font/ui_14.bin": {
+      "bytes": 7584,
+      "sha256": "e07eec88ed7bf3aa0f4074b8206666912c57275c545878edf560d5fdbda841b5"
+    },
+    "font/OFL-NotoSansCJK.txt": {
+      "bytes": 4301,
+      "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2"
+    },
+    "assets/usagi.csp.gz": {
+      "bytes": 51701,
+      "sha256": "829cba3dfbfb75d4b44ea544557c91a5c1007dba84aa195cf3afc56d818095b2"
+    },
+    "assets/hachiware.csp.gz": {
+      "bytes": 50688,
+      "sha256": "b762ee8b7f5d3ebada9e697126a3963f1cc0709d6ff8c91f92720cc0ca6f85ac"
+    },
+    "assets/chiikawa.csp.gz": {
+      "bytes": 39144,
+      "sha256": "ba97368ff8f34cdf584fe29278981ae292874d84b62293037b29cad2a776c2dd"
+    },
+    "assets/party.csp.gz": {
+      "bytes": 18917,
+      "sha256": "99dc788443c5fc1100ef8a9678e68db585b73e444194544cd7b28e70fa8eef51"
+    }
+  }
+}

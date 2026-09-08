@@ -1,0 +1,11 @@
+name = chiikawa
+name_zh_cn = chiikawa 桌面宠物
+name_en = chiikawa
+kind = app
+category = game
+catalog_scope = community
+entry = main.lua
+icon = main.png
+description = Illustrated friends with web settings, a local clock, guitar and trio playtime.
+description_zh_cn = 手绘风同人桌宠：网页配置、时间显示、小八吉他与三人合演。
+version = 1.4.0

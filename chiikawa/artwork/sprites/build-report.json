@@ -1,0 +1,72 @@
+{
+  "usagi": {
+    "compressed_bytes": 51701,
+    "unpacked_bytes": 148761,
+    "pixel_bytes": 144482,
+    "strips_per_pose": [
+      126,
+      117,
+      138,
+      148,
+      139,
+      132,
+      127,
+      137
+    ],
+    "poses": 8,
+    "frame_width": 144,
+    "frame_height": 160
+  },
+  "hachiware": {
+    "compressed_bytes": 50688,
+    "unpacked_bytes": 173067,
+    "pixel_bytes": 168352,
+    "strips_per_pose": [
+      150,
+      132,
+      141,
+      158,
+      178,
+      159,
+      134,
+      121
+    ],
+    "poses": 8,
+    "frame_width": 144,
+    "frame_height": 160
+  },
+  "chiikawa": {
+    "compressed_bytes": 39144,
+    "unpacked_bytes": 150921,
+    "pixel_bytes": 146258,
+    "strips_per_pose": [
+      133,
+      141,
+      135,
+      152,
+      151,
+      169,
+      143,
+      136
+    ],
+    "poses": 8,
+    "frame_width": 144,
+    "frame_height": 160
+  },
+  "party": {
+    "compressed_bytes": 18917,
+    "unpacked_bytes": 44879,
+    "pixel_bytes": 43064,
+    "strips_per_pose": [
+      71,
+      63,
+      84,
+      83,
+      83,
+      65
+    ],
+    "poses": 6,
+    "frame_width": 88,
+    "frame_height": 100
+  }
+}

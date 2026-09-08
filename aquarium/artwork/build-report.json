@@ -1,0 +1,100 @@
+{
+  "clown_r.gif": {
+    "bytes": 9699,
+    "width": 52,
+    "height": 34,
+    "poses": 4,
+    "cycle_ms": 1380
+  },
+  "clown_l.gif": {
+    "bytes": 9693,
+    "width": 52,
+    "height": 34,
+    "poses": 4,
+    "cycle_ms": 1380
+  },
+  "clown_small_r.gif": {
+    "bytes": 6563,
+    "width": 32,
+    "height": 22,
+    "poses": 4,
+    "cycle_ms": 1560
+  },
+  "clown_small_l.gif": {
+    "bytes": 6570,
+    "width": 32,
+    "height": 22,
+    "poses": 4,
+    "cycle_ms": 1560
+  },
+  "yellow_r.gif": {
+    "bytes": 12361,
+    "width": 60,
+    "height": 46,
+    "poses": 4,
+    "cycle_ms": 1740
+  },
+  "yellow_l.gif": {
+    "bytes": 12362,
+    "width": 60,
+    "height": 46,
+    "poses": 4,
+    "cycle_ms": 1740
+  },
+  "blue_r.gif": {
+    "bytes": 9332,
+    "width": 50,
+    "height": 30,
+    "poses": 4,
+    "cycle_ms": 1320
+  },
+  "blue_l.gif": {
+    "bytes": 9355,
+    "width": 50,
+    "height": 30,
+    "poses": 4,
+    "cycle_ms": 1320
+  },
+  "school_r.gif": {
+    "bytes": 6264,
+    "width": 57,
+    "height": 25,
+    "poses": 4,
+    "cycle_ms": 1620
+  },
+  "school_l.gif": {
+    "bytes": 6267,
+    "width": 57,
+    "height": 25,
+    "poses": 4,
+    "cycle_ms": 1620
+  },
+  "jelly_r.gif": {
+    "bytes": 8277,
+    "width": 34,
+    "height": 60,
+    "poses": 4,
+    "cycle_ms": 2820
+  },
+  "jelly_small_r.gif": {
+    "bytes": 6515,
+    "width": 25,
+    "height": 44,
+    "poses": 4,
+    "cycle_ms": 3120
+  },
+  "shark_r.gif": {
+    "bytes": 17977,
+    "width": 132,
+    "height": 48,
+    "poses": 4,
+    "cycle_ms": 2040
+  },
+  "shark_l.gif": {
+    "bytes": 18007,
+    "width": 132,
+    "height": 48,
+    "poses": 4,
+    "cycle_ms": 2040
+  }
+}

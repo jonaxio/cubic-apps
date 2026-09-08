@@ -1,0 +1,34 @@
+{
+  "zip_bytes": 1481201,
+  "zip_sha256": "6e4949c8c566b7c5875ca0258643d06115857cdd356e1bad2679bd84dfcd8419",
+  "runtime": {
+    "app.info": {
+      "bytes": 408,
+      "sha256": "ad86a98a8bceaec582b5bc6ca2314d6ece21e3cd5092e7d82a984d5f562fff55"
+    },
+    "main.lua": {
+      "bytes": 5992,
+      "sha256": "864ab2df868a941501cc51c9bababe551c2c31d5c0c0acec3d2e02cc44bad2e7"
+    },
+    "main.png": {
+      "bytes": 10065,
+      "sha256": "641a5ecbe09e48313d872c8bf49d8d48c6b627eae2a853b8dc767b4583cf07d5"
+    },
+    "info.html": {
+      "bytes": 1695,
+      "sha256": "0af4f1bb2368cf12a737e5a5ad2c12613df0fd52889650c91ed6fb09a70bd7bd"
+    },
+    "assets/reef.gif": {
+      "bytes": 920641,
+      "sha256": "c0408189a67950d2b4a83f22966c56308269302a57a1ae595ba42afa5355073d"
+    },
+    "assets/shark.gif": {
+      "bytes": 1058950,
+      "sha256": "81e20c37a8c932660f7d4cd148457576d6ab97d5229e76954be1c340f57b7b1c"
+    },
+    "assets/poster.jpg": {
+      "bytes": 25641,
+      "sha256": "210c30dfd1dfc5ecac0b0b70a01420bdc0bc79383340c8765ad5ad29ae3dc374"
+    }
+  }
+}

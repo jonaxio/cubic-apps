@@ -1,0 +1,26 @@
+{
+  "visits": 1,
+  "usage": {
+    "cpu_valid": true,
+    "cpu1": 13,
+    "heap_used": 189428,
+    "heap_free": 99408,
+    "cpu0": 19,
+    "heap_total": 288836,
+    "ram_pct": 65
+  },
+  "objects": [
+    {
+      "h": 240,
+      "w": 320,
+      "id": 1,
+      "x": 0,
+      "y": 0
+    }
+  ],
+  "version": "2.1.0",
+  "scene": "shark",
+  "clock": 53300,
+  "reason": "Single scene decoder; /sd/ GIF path; 320x240",
+  "mode": "ready"
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "restart": 1,
+    "mode": "ready",
+    "version": "2.1.0"
+  },
+  {
+    "restart": 2,
+    "mode": "ready",
+    "version": "2.1.0"
+  },
+  {
+    "restart": 3,
+    "mode": "ready",
+    "version": "2.1.0"
+  }
+]

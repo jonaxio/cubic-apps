@@ -1,0 +1,11 @@
+name = Little Ocean
+name_zh_cn = 小小鱼缸
+name_en = Little Ocean
+kind = app
+category = media
+catalog_scope = community
+entry = main.lua
+icon = main.png
+description = Photographic ocean scenery and animated fish, with native GIF playback and startup diagnostics.
+description_zh_cn = 写实海景、水母与鱼群，鲨鱼偶尔经过；使用原生图片动画，附启动状态记录。
+version = 2.1.0

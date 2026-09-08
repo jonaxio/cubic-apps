@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+chiikawa/package/pet.txt
+chiikawa/package/quiet.txt
+chiikawa/package/settings.txt
+aquarium/package/startup.log

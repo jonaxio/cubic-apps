@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f5ed"><link rel="icon" href="icon.png">
+<title>chiikawa · 陪伴设置</title>
+<style>
+:root{color-scheme:light;--ink:#55463d;--muted:#897d6c;--green:#5b7053;--line:#e5decf;--paper:#fffdf7}*{box-sizing:border-box}body{margin:0;background:#f8f5ed;color:var(--ink);font:15px/1.65 system-ui,-apple-system,sans-serif}main{max-width:840px;margin:auto;padding:26px 24px 42px}header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:22px;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:650}.brand img{border-radius:14px}.brand small{display:block;color:var(--muted);font-size:11px;font-weight:400;letter-spacing:1px}a{color:var(--green);text-underline-offset:4px;font-size:13px}h1{font-size:32px;letter-spacing:-1px;margin:30px 0 8px;font-weight:600}.intro{color:var(--muted);margin:0 0 24px}.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:24px;margin:16px 0}h2{font-size:17px;font-weight:600;margin:0 0 17px}h2 small{color:#9aab87;font-size:12px;font-weight:500;margin-right:9px}.friends{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.friend{position:relative;cursor:pointer}.friend input{position:absolute;top:15px;right:12px;accent-color:var(--green)}.friend span{display:block;border:1px solid var(--line);border-radius:14px;padding:20px 13px 14px;min-height:106px}.friend input:checked+span{background:#edf1e5;border-color:#98aa83}.friend input:focus-visible+span{outline:3px solid #aac39b;outline-offset:3px}.friend strong{display:block;font-size:17px;font-weight:600}.friend small{display:block;color:var(--muted);font-size:11px;margin-top:8px}.row{display:flex;justify-content:space-between;align-items:center;gap:20px}.row+.row{margin-top:20px}.copy strong{display:block;font-size:14px;font-weight:550}.copy small,.hint{display:block;font-size:12px;color:var(--muted);margin-top:5px}.switch{appearance:none;-webkit-appearance:none;position:relative;width:42px;height:24px;border:1px solid #d6d8ca;border-radius:20px;background:#e1e3d8;flex-shrink:0;cursor:pointer}.switch:before{content:"";position:absolute;left:2px;top:2px;width:18px;height:18px;border-radius:50%;background:white;box-shadow:0 1px 3px #0002}.switch:checked{background:var(--green);border-color:var(--green)}.switch:checked:before{transform:translateX(18px)}.timing{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}.timing label{font-size:13px}.number{display:flex;align-items:center;gap:8px;margin-top:8px;color:var(--muted)}input[type=number]{width:100%;min-width:0;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--ink);font:inherit}input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #aac39b;outline-offset:3px}.actions{display:flex;flex-wrap:wrap;gap:10px}button{font:inherit;border-radius:25px;cursor:pointer;min-height:43px;padding:9px 20px;border:1px solid var(--line);background:#fffdf7;color:var(--ink)}button:hover{border-color:#9ead8c}button:disabled{opacity:.55;cursor:default}.primary{background:var(--green);color:white;border-color:var(--green)}fieldset{border:0;padding:0;margin:0;min-width:0}#message{font-size:13px;margin:12px 0 0;min-height:22px;color:var(--green)}#message.error{color:#a04437}.savebar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:22px 0}.savebar small{font-size:12px;color:var(--muted)}.status{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted);margin-bottom:20px}.status:before{content:"";width:7px;height:7px;border-radius:50%;background:#adba9c}footer{margin-top:28px;padding-top:18px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}.subtle{font-size:12px;padding:5px 12px;min-height:32px}#retry{margin-left:auto}input:disabled{opacity:.55}
+@media(max-width:540px){main{padding:18px 16px 28px}.card{padding:19px 16px}.friends{gap:8px}.friend span{padding:23px 9px 12px}.friend strong{font-size:15px}.friend small{font-size:10px}.timing{grid-template-columns:1fr;gap:15px}h1{font-size:28px}.brand{font-size:19px}header a{font-size:11px}.actions{gap:8px}.actions button{padding:8px 13px;font-size:13px}.savebar .primary{width:100%}.savebar small{width:100%;text-align:center}}
+</style>
+</head>
+<body><main>
+<header><div class="brand"><img src="icon.png" width="48" height="48" alt="三位小伙伴"><div>chiikawa<small>小小伙伴 · 陪伴设置</small></div></div><a href="/main">返回控制面板 ↗</a></header>
+<h1>把陪伴，调成喜欢的样子。</h1><p class="intro">选一位伙伴，留一点安静，也留一点一起玩的时间。</p>
+<div class="status"><span id="connection">正在连接桌宠…</span><button type="button" id="retry" class="subtle">重新读取</button></div>
+<form id="settings"><fieldset id="fields" disabled>
+<section class="card"><h2><small>01</small>今天的伙伴</h2><div class="friends">
+<label class="friend"><input type="radio" name="pet" value="usagi" required><span><strong>乌萨奇</strong><small>端碗吃饭 · 呀哈！</small></span></label>
+<label class="friend"><input type="radio" name="pet" value="hachiware"><span><strong>小八</strong><small>抱好吉他 · 唱首小曲</small></span></label>
+<label class="friend"><input type="radio" name="pet" value="chiikawa"><span><strong>吉伊</strong><small>吃点心 · 送你贴贴</small></span></label>
+</div><p class="hint">保存后立即换伙伴，下次启动也会记得。</p></section>
+<section class="card"><h2><small>02</small>陪伴的节奏</h2>
+<label class="row"><span class="copy"><strong>安静模式</strong><small>盖好毯子休息，暂停自动动作和三人合演。</small></span><input id="quiet" class="switch" type="checkbox"></label>
+<label class="row"><span class="copy"><strong>底部文字栏</strong><small>显示陪伴文字；关闭后隐藏底部文字和背景栏。</small></span><input id="show_caption" class="switch" type="checkbox"></label>
+<div class="timing"><label>专属动作间隔<div class="number"><input id="signature_interval" type="number" min="15" max="120" step="1" required>秒</div><small class="hint">15–120 秒；开场约 3 秒先表演一次。</small></label><p class="hint">小八弹吉他，乌萨奇吃饭，吉伊吃点心。到时间后，会等当前动作结束再开始。</p></div>
+</section>
+<section class="card"><h2><small>03</small>让大家来串门</h2>
+<label class="row"><span class="copy"><strong>自动三人合演</strong><small>小八弹琴，另外两位蹦跳应和，再回到你的伙伴。</small></span><input id="party_enabled" class="switch" type="checkbox"></label>
+<div class="timing"><label>独处多久后相聚<div class="number"><input id="party_wait" type="number" min="30" max="600" step="1" required>秒</div><small class="hint">30–600 秒；互动后重新计时。</small></label><label>一起玩多久<div class="number"><input id="party_duration" type="number" min="5" max="30" step="1" required>秒</div><small class="hint">5–30 秒；结束后回到原来的伙伴。</small></label></div>
+</section>
+<div class="savebar"><small id="save-hint">设置会保存在设备上。</small><button id="save" class="primary" type="submit">保存设置</button></div>
+</fieldset></form>
+<p id="message" role="status" aria-live="polite"></p>
+<section class="card"><h2><small>04</small>现在就互动一下</h2><div class="actions"><button type="button" data-action="signature" disabled>表演专属动作 ♪</button><button type="button" data-action="party" disabled>马上一起玩</button><button type="button" data-action="love" disabled>贴贴 ♡</button></div><p class="hint">使用已保存的设置。安静模式下，专属互动结束后继续休息；一起玩需先关闭安静模式。</p></section>
+<footer>离线设备页面 · 时间沿用设备时区 · 退出桌宠后，请从控制面板重新打开 chiikawa。</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id),form=$('settings'),fields=$('fields');
+const keys=['quiet','party_enabled','show_caption','party_wait','party_duration','signature_interval'];
+const errors={invalid_settings:'设置格式不正确，请检查各项范围。',save_failed:'设备保存失败，请检查 SD 卡后重试。',quiet_mode:'请先关闭安静模式并保存，再让大家一起玩。',artwork_missing:'合演素材读取失败，请重新安装完整应用包。',app_stopped:'桌宠已退出，请返回控制面板打开 chiikawa。',invalid_action:'暂不支持这个动作。'};
+let connected=false,busy=false;
+function message(text,error=false){$('message').textContent=text;$('message').classList.toggle('error',error);}
+function lock(value){busy=value;fields.disabled=value||!connected;$('retry').disabled=value;document.querySelectorAll('[data-action]').forEach(b=>b.disabled=value||!connected);}
+async function request(path,body){const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),12000);try{const res=await fetch(new URL(path,location.href),{method:body===undefined?'GET':'POST',cache:'no-store',headers:body===undefined?{}:{'Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body),signal:ctrl.signal});if(res.status===404||res.status===503)throw new Error(errors.app_stopped);const data=await res.json();if(!res.ok||!data.ok)throw new Error(errors[data.error]||'设备暂时无法完成操作，请重试。');return data;}catch(err){if(err.name==='AbortError'||err instanceof TypeError)throw new Error('连接中断，请确认设备在线且 chiikawa 正在运行。');throw err;}finally{clearTimeout(timer);}}
+function fill(data){const s=data.settings;form.querySelectorAll('[name=pet]').forEach(i=>i.checked=i.value===s.pet);for(const key of keys){const i=$(key);if(i.type==='checkbox')i.checked=s[key];else i.value=s[key];}connected=true;$('connection').textContent='已连接桌宠 · v'+data.version;$('save-hint').textContent='与设备上的设置一致。';}
+async function load(){lock(true);try{fill(await request('api/settings'));message('已读取设备设置。');}catch(err){connected=false;$('connection').textContent='暂未连接桌宠';message(err.message,true);}finally{lock(false);}}
+form.addEventListener('input',()=>{$('save-hint').textContent='有未保存的修改。';});
+form.addEventListener('submit',async event=>{event.preventDefault();if(busy||!form.reportValidity())return;const data={pet:form.querySelector('[name=pet]:checked').value};for(const key of keys){const i=$(key);data[key]=i.type==='checkbox'?i.checked:Number(i.value);}lock(true);$('save').textContent='保存中…';try{fill(await request('api/settings',data));message('已保存，设备立即生效。');}catch(err){message(err.message,true);}finally{$('save').textContent='保存设置';lock(false);}});
+document.querySelectorAll('[data-action]').forEach(button=>button.addEventListener('click',async()=>{lock(true);try{await request('api/action',{action:button.dataset.action});message('小伙伴收到啦，看看设备屏幕吧。');}catch(err){message(err.message,true);}finally{lock(false);}}));
+$('retry').addEventListener('click',load);load();
+</script></body></html>

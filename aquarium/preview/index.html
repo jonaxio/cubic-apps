@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10283b">
+<title>小小鱼缸 · Little Ocean</title>
+<style>
+:root{color-scheme:light;--ink:#173844;--muted:#60777b;--cream:#f4f1e8;--sea:#10283b;--line:#d9dfd7}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}button,a{-webkit-tap-highlight-color:transparent}a{color:inherit}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #db995e;outline-offset:5px}header{max-width:1200px;margin:auto;padding:28px 40px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:13px;font-weight:650;letter-spacing:.02em}.brand img{width:34px;height:34px;border-radius:11px}.back{font-size:12px;color:var(--muted);text-decoration:none}.layout{max-width:1200px;margin:62px auto 56px;padding:0 40px;display:grid;grid-template-columns:minmax(250px,.82fr) minmax(0,1.4fr);gap:64px;align-items:center}.kicker{font-size:10px;font-weight:700;letter-spacing:.22em;color:#56867f;display:flex;align-items:center;gap:10px}.kicker:before{content:"";width:7px;height:7px;background:#78a89b;border-radius:50%}h1{font-family:ui-serif,"Songti SC","Noto Serif CJK SC",serif;font-size:clamp(36px,4.1vw,54px);line-height:1.35;font-weight:500;letter-spacing:-.04em;margin:24px 0}.intro{font-size:14px;line-height:2;color:var(--muted);max-width:330px}.download{display:inline-flex;align-items:center;gap:26px;background:var(--ink);color:#fff7e8;padding:14px 19px;border-radius:6px;text-decoration:none;font-size:13px;margin-top:22px}.download span{color:#a7c9c4}.version{font-size:10px;color:var(--muted);margin-top:14px;letter-spacing:.06em}.viewer{min-width:0}.tank{position:relative;background:var(--sea);border:8px solid #243f49;border-radius:16px;overflow:hidden;box-shadow:0 23px 38px -26px #143b5060}.tank img{width:100%;height:auto;aspect-ratio:4/3;display:block;object-fit:contain}.tank-label{position:absolute;top:15px;left:17px;font:9px/1.2 ui-monospace,monospace;letter-spacing:.15em;color:#95bebf;pointer-events:none}.controls{display:flex;align-items:center;justify-content:space-between;margin-top:20px;gap:12px}.scenes{display:flex;gap:5px;padding:4px;border:1px solid var(--line);border-radius:30px}.scenes button{border:0;background:transparent;padding:8px 13px;border-radius:24px;color:var(--muted);font-size:12px}.scenes button[aria-pressed="true"]{background:#dce6dd;color:#284d48}.motion{border:0;background:none;color:var(--ink);font-size:12px;padding:10px 0;min-width:70px}.caption{font-size:11px;line-height:1.8;color:var(--muted);margin-top:13px;min-height:40px}.residents{max-width:1120px;margin:0 auto;padding:28px 0 36px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);gap:30px}.resident{font-size:12px}.resident b{font-size:13px;display:block;font-weight:600;margin-bottom:8px}.resident p{line-height:1.8;color:var(--muted);margin:0}.resident b:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--color);margin-right:8px}footer{max-width:1200px;margin:auto;padding:25px 40px 35px;display:flex;justify-content:space-between;gap:20px;font-size:10px;line-height:1.8;color:var(--muted);border-top:1px solid var(--line)}footer a{text-underline-offset:3px}.install{max-width:1120px;margin:0 auto 36px;padding:22px 0;border-top:1px solid var(--line);font-size:12px;line-height:1.9;color:var(--muted)}.install strong{color:var(--ink);font-weight:600}code{font-size:11px;overflow-wrap:anywhere} @media(max-width:800px){header{padding:20px 24px}.layout{margin:34px auto;padding:0 24px;grid-template-columns:1fr;gap:30px}h1{font-size:40px;margin:18px 0}.intro{max-width:480px}.download{margin-top:12px}.residents{margin:0 24px;grid-template-columns:repeat(2,1fr);gap:26px;padding:25px 0}.install{margin:0 24px 25px}footer{padding:24px;flex-direction:column;gap:4px}.back{font-size:11px}.tank{border-width:6px}.caption{min-height:0}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="index.html"><img src="icon.png" width="34" height="34" alt="">LITTLE OCEAN</a><a class="back" href="../../README.md">HoloCubic 应用集 ↗</a></header>
+<main>
+<div class="layout">
+<div><div class="kicker">A LITTLE WORLD ON YOUR DESK</div><h1>一小片海，<br>慢慢游。</h1><p class="intro">水母轻轻漂浮，黄吊鱼摆着尾巴。<br>小丑鱼游过珊瑚，偶尔有大朋友路过。<br>把一点海里的时间，放在你的桌上。</p><a class="download" href="../dist/aquarium-sd.zip" download>下载 SD 卡安装包 <span>↓</span></a><p class="version">v2.1.0 &nbsp; / &nbsp; 离线运行 &nbsp; / &nbsp; 打开即陪伴</p></div>
+<section class="viewer" aria-label="鱼缸画面预览">
+<div class="tank"><span class="tank-label" aria-hidden="true">LITTLE OCEAN / 01</span><img id="scene" src="reef.png" width="640" height="480" alt="写实海底上方的水母、黄吊鱼、小丑鱼与蓝吊"></div>
+<div class="controls"><div class="scenes" aria-label="选择预览场景"><button type="button" data-scene="reef" aria-pressed="true">日常悠游</button><button type="button" data-scene="shark" aria-pressed="false">鲨鱼来访</button></div><button type="button" class="motion" id="motion" aria-pressed="false">播放动画</button></div>
+<p class="caption" id="caption" aria-live="polite">光线穿过海水，鱼群在珊瑚上方悠游，水母缓缓舒展。</p>
+</section>
+</div>
+<div class="residents">
+<div class="resident" style="--color:#b89dda"><b>漂浮的水母</b><p>半透明的伞体，细腻的内部纹理。<br>四个姿态，缓缓收缩与舒展。</p></div>
+<div class="resident" style="--color:#efac51"><b>珊瑚间的黄吊</b><p>明亮的柠檬黄，舒展的背鳍。<br>慢悠悠地巡游自己的小天地。</p></div>
+<div class="resident" style="--color:#f18e46"><b>小丑鱼与伙伴</b><p>橘白条纹一眼就能认出。<br>身边还有蓝鱼和结伴的小鱼。</p></div>
+<div class="resident" style="--color:#6f95a0"><b>偶尔路过的鲨鱼</b><p>从背景游过，小鱼暂时避让。<br>等它离开，一切又安静下来。</p></div>
+</div>
+<div class="install"><strong>装进你的 HoloCubic</strong><br>将 ZIP 解压到 SD 卡根目录，确认存在 <code>/apps/aquarium/main.lua</code>，并保留完整的 <code>assets/</code>，然后在 Launcher 重新扫描并打开「小小鱼缸」。自动运行，按 Home 退出。若加载失败，请查看卡上的 <code>/apps/aquarium/startup.log</code>。</div>
+</main>
+<footer><span>直接播放设备同款动画 · 已验证设备启动与画面快照<br>动画分镜循环播放；预览按钮只切换网页画面。</span><a href="../README.md">开发与验证说明 ↗</a></footer>
+<script>
+const picture=document.getElementById('scene');
+const motion=document.getElementById('motion');
+const caption=document.getElementById('caption');
+const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+const scenes={reef:{text:'光线穿过海水，鱼群在珊瑚上方悠游，水母缓缓舒展。',alt:'水母、黄吊鱼、小丑鱼、蓝色热带鱼与三条小鱼的日常鱼缸'},shark:{text:'鲨鱼从背景经过，附近的小鱼短暂加速避让。设备上首次约 38 秒后出现，随后不时来访。',alt:'一条鲨鱼从水母后方经过，小丑鱼、黄吊鱼和蓝鱼在前景游动'}};
+let selected='reef',playing=!reduced.matches;
+function render(){picture.src=selected+(playing?'.gif':'.png');picture.alt=scenes[selected].alt;caption.textContent=scenes[selected].text;motion.textContent=playing?'静态画面':'播放动画';motion.setAttribute('aria-pressed',String(playing));document.querySelectorAll('[data-scene]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.scene===selected)));}
+document.querySelectorAll('[data-scene]').forEach(button=>button.addEventListener('click',()=>{selected=button.dataset.scene;render();}));
+motion.addEventListener('click',()=>{playing=!playing;render();});
+reduced.addEventListener('change',event=>{if(event.matches){playing=false;render();}});
+render();
+</script>
+</body>
+</html>
