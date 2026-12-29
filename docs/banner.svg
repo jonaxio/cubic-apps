@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 230" width="1000" height="230" role="img" aria-labelledby="title">
+  <title id="title">HoloCubic Apps · ESP32-S3 · Lua + LVGL</title>
+  <defs>
+    <linearGradient id="sky" x2="1" y2=".35">
+      <stop stop-color="#101a38"/><stop offset="1" stop-color="#194164"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".2" y2="1">
+      <stop stop-color="#4de5db"/><stop offset="1" stop-color="#1261a8"/>
+    </linearGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1" fill="#a2eaff" opacity=".22"/>
+    </pattern>
+    <path id="star" d="M0-10 2-2 10 0 2 2 0 10-2 2-10 0-2-2Z" fill="#bcfff4"/>
+  </defs>
+  <rect width="1000" height="230" rx="20" fill="url(#sky)"/>
+  <rect width="1000" height="230" rx="20" fill="url(#dots)"/>
+  <path d="M510 230Q650 120 795 182T1000 146V210Q1000 230 980 230Z" fill="#19577b"/>
+  <path d="M405 230Q542 166 692 202T1000 183V210Q1000 230 980 230Z" fill="#123154"/>
+  <g font-family="Arial, sans-serif" font-weight="bold">
+    <text x="58" y="120" font-size="75" letter-spacing="-3" fill="#f8fbff">HoloCubic <tspan fill="#65efdc">Apps</tspan></text>
+    <text x="63" y="166" font-size="20" letter-spacing="3" fill="#c1e4fa">ESP32-S3  ·  LUA + LVGL  ·  SD CARD</text>
+  </g>
+  <g transform="translate(796 26)" stroke-linejoin="round">
+    <path d="M-93 138 0 106 93 138 0 179Z" fill="#061c34" stroke="#061c34" stroke-width="12"/>
+    <path d="M-86 112 0 143 86 112V138L0 171-86 138Z" fill="#263053" stroke="#7797c9" stroke-width="2"/>
+    <path d="M0 143 86 112V138L0 171Z" fill="#132040"/>
+    <path d="M-70 132l20 8" stroke="#62fbe0" stroke-width="4" stroke-linecap="round"/>
+    <g stroke="#a4fcff" stroke-width="2">
+      <path d="M0 0 86 30 0 63-86 30Z" fill="#8cf6eb"/>
+      <path d="M-86 30 0 63V148L-86 115Z" fill="url(#glass)"/>
+      <path d="M0 63 86 30V115L0 148Z" fill="#177fac"/>
+    </g>
+    <path d="M-80 100Q-58 82-30 110L-2 124V145L-80 114Z" fill="#14508a"/>
+    <g transform="translate(-44 84) skewY(19)">
+      <path d="M-32 0Q-12-25 12 0L29-13V13L12 0Q-12 25-32 0" fill="#ffbc61"/>
+      <circle cx="-19" cy="-2" r="3" fill="#182944"/>
+    </g>
+    <g fill="none" stroke="#a4fcff" stroke-width="2">
+      <circle cx="-70" cy="58" r="4"/><circle cx="-60" cy="48" r="2"/>
+      <path d="m24 88 14 7-14 18m22-8 19-7" stroke-width="6"/>
+    </g>
+  </g>
+  <use href="#star" x="657" y="85"/><use href="#star" x="912" y="134"/>
+  <use href="#star" transform="translate(946 53) scale(.6)"/>
+  <use href="#star" transform="translate(605 157) scale(.5)"/>
+</svg>

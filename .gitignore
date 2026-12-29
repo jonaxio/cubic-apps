@@ -6,3 +6,12 @@ chiikawa/package/pet.txt
 chiikawa/package/quiet.txt
 chiikawa/package/settings.txt
 aquarium/package/startup.log
+
+# Local environment and device records
+.DS_Store
+Thumbs.db
+.env
+.env.local
+.local/
+aquarium/diagnostics/*
+!aquarium/diagnostics/README.md

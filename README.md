@@ -1,40 +1,41 @@
-# HoloCubic Apps
+# ![HoloCubic Apps](docs/banner.svg)
 
-为 HoloCubic（ESP32-S3、3.2 寸屏幕）开发的 Lua 应用合集。当前按参考示例的 **320×240 横屏**布局，应用从 SD 卡加载。
+**简体中文**　·　[English](README.en.md)　 / 　[安装指南](#从-sd-卡安装)　·　[参与贡献](CONTRIBUTING.md)
 
-## 应用目录
+为 HoloCubic（ESP32-S3）制作的离线 Lua 应用合集。把安装包解压到 SD 卡，就能让桌上的小屏幕变成海水鱼缸，或让一只会弹吉他的桌宠陪你工作。
 
-| App | 功能 | 预览 | 安装包 | 验证状态 |
-| --- | --- | --- | --- | --- |
-| [小小鱼缸 · Little Ocean](aquarium/README.md) | 写实海水水族馆，单解码器海景动画，鲨鱼来访，启动日志与静态降级 | [动态预览](aquarium/preview/index.html) | [下载 ZIP](aquarium/dist/aquarium-sd.zip) | 17 项测试通过；已部署并验证设备启动、片段切换及快照 |
-| [chiikawa 桌面宠物](chiikawa/README.md) | 手绘风桌宠；小八吉他、三人合演、时间显示，网页配置与文字栏开关 | [交互预览](chiikawa/preview/index.html) | [下载 ZIP · 196.6 KiB](chiikawa/dist/chiikawa-sd.zip) | 40 项自动测试通过，设备网页已验证，屏幕与性能未验 |
+项目面向支持 **Lua + LVGL 普通应用**的 HoloCubic 固件，按 320×240 横屏布局。安装现成应用无需编译或刷写固件。想自己做应用，也可以从这里学习动画播放、中文字体、网页设置和 SD 卡打包。
 
-### 小小鱼缸 · Little Ocean
+## 选择应用
 
-![日常悠游与鲨鱼来访](aquarium/preview/featured.png)
+| [小小鱼缸 · Little Ocean](aquarium/README.md) | [chiikawa 桌面宠物](chiikawa/README.md) |
+| :---: | :---: |
+| ![水母与热带鱼在珊瑚礁间游动](aquarium/preview/reef.gif) | ![小八弹吉他，乌萨奇和吉伊一起跳舞](chiikawa/preview/clips/hachiware-party.gif) |
+| 鱼群和水母自动巡游，偶尔有鲨鱼经过。 | 选择桌宠、查看时间，在网页上邀请伙伴合演。 |
+| [↓ 下载 v2.1.0 · 1.41 MiB](aquarium/dist/aquarium-sd.zip?raw=true) · [安装与排错](aquarium/README.md) | [↓ 下载 v1.4.0 · 197 KiB](chiikawa/dist/chiikawa-sd.zip?raw=true) · [使用与设置](chiikawa/README.md) |
 
-v2.1.0 使用黄吊、小丑鱼、蓝吊、水母和偶尔出现的鲨鱼，离线自动运行，Home 默认退出。已在固件 1.208 确认 GIF 路径差异和多实例加载限制，改为单个完整海景动画解码器，并更新到设备。设备启动、片段切换、画面快照及安装文件回读通过；实物屏幕观感与实际帧率仍待确认。[浏览器预览](aquarium/preview/index.html)直接播放设备同款动画，安装与开发命令见 [App 说明](aquarium/README.md)。
+两款应用都可以离线、静音运行。下载仓库后，在浏览器中打开 [鱼缸预览](aquarium/preview/index.html) 或 [桌宠预览](chiikawa/preview/index.html) 即可体验更多场景。请保留各自完整的 `preview/` 目录。
 
-### chiikawa 桌面宠物
+## 从 SD 卡安装
 
-![小八弹吉他，三位伙伴一起玩](chiikawa/preview/stills/hachiware-party.png)
+1. 下载上表中的应用 ZIP，解压到 **SD 卡根目录**。两款应用可以同时安装，合并同名的 `apps/` 目录即可。
+2. 检查入口路径。鱼缸是 `/apps/aquarium/main.lua`，桌宠是 `/apps/chiikawa/main.lua`。如果多出一层 ZIP 文件名或 `package/`，Launcher 可能找不到应用。
+3. 将卡装回设备，在 Launcher 重新扫描并打开应用。按 Home 退出。
 
-无需联网的桌面伙伴，采用手绘风同人角色立绘与压缩后的三角色图标。开场约 3 秒展示专属动作；放置 60 秒后三人合演 12 秒，再回到原来的伙伴，素材采用压缩缓存；Home 按固件默认方式退出。设备采用倾斜手势，界面不显示实体方向键或长按提示，具体手势映射仍待真机确认。吉他和其他动作均无音效。运行时从设备控制面板的“应用页面”进入设置，可切换伙伴、控制底部文字栏、安静模式和合演节奏；右上角显示设备当地时间。
+**升级时**覆盖对应应用的文件，保留桌宠的 `settings.txt`、`pet.txt` 和 `quiet.txt`。如需手动安装，将应用目录下 `package/` 的全部内容复制到卡上的 `/apps/<app-id>/`。
 
-预览目录下载到本地后可直接用浏览器打开 `index.html`，支持三个角色、30 个动作场景（含三人合演）与静态预览；具体操作、开发命令和限制见 [chiikawa 使用说明](chiikawa/README.md)。
+## 兼容性
 
-## 安装
+- **鱼缸**已在固件 1.208 上验证启动、片段切换和设备画面快照。若只显示静态图，请查看[启动日志说明](aquarium/README.md#日志与降级)。
+- **桌宠**已验证设备网页设置、互动和重启恢复。网页控制需要浏览器能访问正在运行桌宠的设备。
+- 320×240 是布局基准。物理屏幕观感、实际帧率和桌宠手势映射尚未真机验证。
 
-1. 下载对应 App 的 ZIP，解压到 SD 卡根目录；压缩包已包含 `apps/<app-id>/` 层级。
-2. 确认卡上的入口为 `/apps/<app-id>/main.lua`，例如 `/apps/chiikawa/main.lua`。设备挂载后对应 `/sd/apps/chiikawa/main.lua`。
-3. 在 HoloCubic 的 Launcher 中重新扫描应用，然后打开。
+## 开发与贡献
 
-也可以把各 App 的 `package/` **内部文件**手动复制到卡上的 `/apps/<app-id>/`，不要多套一层 `package/`。更新时覆盖应用资源并保留设备生成的用户配置，例如 chiikawa 的 `settings.txt`、`pet.txt` 与 `quiet.txt`。
+每个应用独立维护，`package/main.lua` 是设备入口，`dist/` 提供安装包和 SHA-256 清单。请从[贡献指南](CONTRIBUTING.md)了解目录、测试和打包流程。
 
-## 新增与修改应用
+[鱼缸开发指南](aquarium/docs/development.md) · [桌宠开发指南](chiikawa/docs/development.md) · [上游普通应用文档](https://github.com/clocteck/holocubic-apps)
 
-每个 App 独立放在 `<app-id>/` 下，包含设备运行包 `package/`，以及按需提供的 `tools/`、`tests/`、`preview/` 和 `dist/`。
+## 项目与素材
 
-[AGENTS.md](AGENTS.md) 记录后续开发需要遵循的目录约定、固件 API 使用、绘图与动画、中文字体、资源清理、预览、测试和打包方法。新增应用时同步维护上方应用目录。
-
-开发参考：[HoloCubic 普通 App 指南](https://github.com/clocteck/holocubic-apps) · [天气 App 示例](https://github.com/clocteck/holocubic-apps/tree/main/weather/package)。
+这是社区项目，与 HoloCubic 官方及 Chiikawa 权利方无关联。桌宠使用同人创作，角色和美术素材需单独考虑使用权限。随包提供的 Noto Sans CJK 字体子集采用 [SIL Open Font License](chiikawa/package/font/OFL-NotoSansCJK.txt)。

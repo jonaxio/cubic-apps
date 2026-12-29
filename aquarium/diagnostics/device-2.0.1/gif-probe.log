@@ -1,8 +1,0 @@
-GIF path comparison; firmware=1.208
-S:/apps/aquarium/assets/jelly_r.gif set=true result=nil immediate=0x0
-after_ms=500 size=0x0
-after_ms=2200 size=0x0
-/sd/apps/aquarium/assets/jelly_r.gif set=true result=nil immediate=0x60
-after_ms=500 size=34x60
-after_ms=2200 size=34x60
-done
