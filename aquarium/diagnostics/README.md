@@ -1,6 +1,6 @@
 # 固件 1.208 上的 GIF 加载排查
 
-[返回小小鱼缸](../README.md) · [构建与原生回归](../docs/development.md)
+[返回小小鱼缸](../README.zh-CN.md) · [构建与原生回归](../docs/development.md)
 
 此目录也是 `tools/device.py` 的本地备份和部署报告目录。原始设备数据仅保存在本地。反馈问题时请摘录必要信息并隐去设备地址。
 

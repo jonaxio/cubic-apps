@@ -1,40 +1,40 @@
-# 小小鱼缸 · Little Ocean
+# Little Ocean
 
-**简体中文**　·　[English](README.en.md)
+[简体中文](README.zh-CN.md)　·　**English**
 
-[返回应用目录](../README.md) · [↓ 下载 v2.1.0](dist/aquarium-sd.zip?raw=true) · [SHA-256 清单](dist/manifest.json) · [开发指南](docs/development.md)
+[All apps](../README.md) · [↓ Download v2.1.0](dist/aquarium-sd.zip?raw=true) · [SHA-256](dist/manifest.json) · [Build guide (Chinese)](docs/development.md)
 
-把 HoloCubic 放在桌上，看黄吊、小丑鱼、蓝吊和水母在珊瑚礁间游动。启动后自动播放，无需联网或操作，全程静音。按 Home 退出。
+Watch yellow tangs, clownfish, blue tangs and jellyfish glide over a coral reef. Playback starts automatically, runs offline and has no sound. Press Home to exit.
 
-| 珊瑚礁日常 | 鲨鱼来访 |
+| On the reef | Shark visit |
 | :---: | :---: |
 | ![Reef](preview/reef.gif) | ![Shark](preview/shark.gif) |
 
-## 安装与观看
+## Install and watch
 
-1. 将 [aquarium-sd.zip](dist/aquarium-sd.zip?raw=true) 解压到 SD 卡根目录，确认入口为 `/apps/aquarium/main.lua`。
-2. 在 Launcher 重新扫描并打开 **小小鱼缸 / Little Ocean**。更新时覆盖同名文件即可，旧版单鱼 GIF 可以保留。
-3. 等待约 38 秒，第一条鲨鱼会游入画面，约 20 秒后离开。之后每隔约 76–108 秒再次出现。
+1. Extract [aquarium-sd.zip](dist/aquarium-sd.zip?raw=true) to the root of your SD card. Check for `/apps/aquarium/main.lua`.
+2. Rescan apps in the Launcher and open **Little Ocean**. To update, overwrite matching files. Old individual fish GIFs can stay on the card.
+3. The first shark arrives around 38 seconds after startup and stays for about 20 seconds. Expect another visit after 76–108 seconds of calm.
 
-想提前看看两段海景，可以下载仓库后在浏览器中打开 [preview/index.html](preview/index.html)。页面直接播放安装包里的动画，每段 32 秒。
+Download the repository and open [preview/index.html](preview/index.html) locally to play both 32-second clips from the install package.
 
-## 日志与降级
+## Startup log
 
-`/apps/aquarium/startup.log` 由设备每次启动刷新，不进入安装包。正常应显示 `Little Ocean 2.1.0` 和 `mode=ready`。
+Each launch refreshes `/apps/aquarium/startup.log`. Look for `Little Ocean 2.1.0` and `mode=ready`.
 
-| 状态 | 含义 |
+| Mode | Meaning |
 | --- | --- |
-| `starting` | 正在打开场景或等待布局刷新 |
-| `ready` | 解码器启动，图片尺寸检查通过，场景调度运行 |
-| `static` | 动画不可用，尝试显示静态海景；`detail` 说明原因 |
-| `error` | 静态图也无法使用，或延后尺寸检查失败 |
+| `starting` | Opening a scene or waiting for layout |
+| `ready` | The decoder started, image dimensions passed and scene scheduling is active |
+| `static` | Animation failed and the app is trying a still image |
+| `error` | The still image failed or a delayed dimension check failed |
 
-如果出现 `static` 或 `error`，先检查日志的 `detail`。确认 `assets/` 下有 `reef.gif`、`shark.gif` 和 `poster.jpg`。也可以将 SD 卡接到电脑，在仓库根目录运行只读检查，将最后一个参数换成卡的挂载路径。
+For `static` or `error`, read `detail` and check that `assets/` contains `reef.gif`, `shark.gif` and `poster.jpg`. To check the card without modifying it, mount it on your computer and run this command from the repository root with the correct mount path.
 
 ```sh
 python3 aquarium/tools/check_install.py /path/to/SD_CARD
 ```
 
-## 兼容性
+## Compatibility
 
-固件 1.208 已验证启动、片段切换、画面快照和七个运行文件回读。物理屏幕观感、实际帧率和长时间温升尚未真机验证。关于 GIF 路径、单解码器和延迟尺寸检查，见[固件排查记录](diagnostics/README.md)。
+Startup, scene changes, captured frames and all seven installed files were verified on firmware 1.208. Physical display quality, frame rate and long-term temperatures still need testing. See the [firmware notes (Chinese)](diagnostics/README.md) for GIF paths, decoder reuse and delayed layout checks.

@@ -298,8 +298,26 @@ def save_gif(frames, destination):
 
 
 def preview():
-    from build_images import compact_png
     dest = ROOT / 'preview'
+    for language in ('en', 'zh-CN'):
+        render_scenes(dest if language == 'en' else dest / language, language)
+    sizes = {str(p.relative_to(ROOT)): p.stat().st_size for p in sorted(dest.rglob('*'))
+             if p.suffix in ('.png', '.gif')}
+    (dest / 'asset-sizes.json').write_text(json.dumps(sizes, indent=2) + '\n')
+    print(f'Generated {len(sizes)} images, {sum(sizes.values()):,} bytes total (development only)')
+
+
+def render_scenes(dest, language):
+    from build_images import compact_png
+
+    def companion(pet):
+        sim = Simulator(saved=pet)
+        preferences = sim.app.get_settings()
+        preferences.language = language
+        sim.app.configure(preferences)
+        return sim
+
+    dest.mkdir(exist_ok=True)
     (dest / 'clips').mkdir(exist_ok=True)
     (dest / 'stills').mkdir(exist_ok=True)
     shots, featured = [], []
@@ -308,7 +326,7 @@ def preview():
               'dance': '摇摆', 'sleep': '打盹', 'love': '贴贴', 'feed': '吃点心',
               'meal': '端碗吃饭', 'guitar': '弹吉他', 'quiet': '安静模式', 'party': '三人一起玩'}
     for pet in ('usagi', 'hachiware', 'chiikawa'):
-        sim = Simulator(saved=pet)
+        sim = companion(pet)
         signature = 'meal' if pet == 'usagi' else 'guitar' if pet == 'hachiware' else 'love'
         actions = ['greet', 'idle', 'run', 'jump', 'dance', 'sleep', 'love']
         actions += ['meal'] if pet == 'usagi' else ['guitar'] if pet == 'hachiware' else ['feed']
@@ -345,7 +363,7 @@ def preview():
         save_gif(tour, dest / f'{pet}.gif')
     # Full visits use the actual timer and show the return to each selected companion.
     for pet in scenes:
-        sim = Simulator(saved=pet)
+        sim = companion(pet)
         sim.advance(60000)
         frames = []
         for index in range(175):
@@ -354,7 +372,7 @@ def preview():
             if index == 40:
                 compact_png(sim.image(2), dest / f'stills/{pet}-party.png', 128)
         save_gif(frames, dest / f'clips/{pet}-party.gif')
-    sim = Simulator(saved='hachiware')
+    sim = companion('hachiware')
     preferences = sim.app.get_settings()
     preferences.show_caption = False
     sim.app.configure(preferences)
@@ -366,12 +384,10 @@ def preview():
         for i, shot in enumerate(images):
             gallery.paste(shot, (i * 640, 0))
         compact_png(gallery, dest / f'{name}.png', 128)
+    if language == 'zh-CN':
+        return
     (dest / 'scenes.js').write_text('window.CHIIKAWA_PREVIEW = ' + json.dumps(
         {'scenes': scenes, 'labels': labels}, ensure_ascii=False) + ';\n')
-    sizes = {str(p.relative_to(ROOT)): p.stat().st_size for p in sorted(dest.rglob('*'))
-             if p.suffix in ('.png', '.gif')}
-    (dest / 'asset-sizes.json').write_text(json.dumps(sizes, indent=2) + '\n')
-    print(f'Generated {len(sizes)} images, {sum(sizes.values()):,} bytes total (development only)')
 
 
 if __name__ == '__main__':

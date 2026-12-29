@@ -1,13 +1,14 @@
 -- HoloCubic / 320 x 240. Selected character plus a compact, shared trio sprite bank.
 if _G.CHIIKAWA_APP then _G.CHIIKAWA_APP.stop() end
 
-local APP = { running = true, version = "1.4.0" }
+local APP = { running = true, version = "1.5.0" }
 _G.CHIIKAWA_APP = APP
 local BASE = "/sd/apps/chiikawa/"
 local FRAME_MS, REST_MS = 80, 160
 local SIGNATURE_MS, PARTY_WAIT_MS, PARTY_MS = 30000, 60000, 12000
 local party_enabled = true
 local show_caption = true
+local language = "en"
 local signatures = { "meal", "guitar", "feed" }
 local C = { ink = 0x624C43, pink = 0xF4B3AF, white = 0xFFFCF4,
     biscuit = 0xE8B777, crumb = 0xAC7953 }
@@ -71,6 +72,9 @@ local function read_setting(name)
 end
 local function validate_settings(value)
     if type(value) ~= "table" then return nil, "invalid_settings" end
+    if value.language ~= nil and value.language ~= "en" and value.language ~= "zh-CN" then
+        return nil, "invalid_settings"
+    end
     local selected
     for i, pet in ipairs(pets) do if value.pet == pet.id then selected = i end end
     if not selected or type(value.quiet) ~= "boolean" or type(value.party_enabled) ~= "boolean"
@@ -86,11 +90,12 @@ local function validate_settings(value)
     return selected
 end
 function APP.get_settings()
-    return { pet = pets[state.pet].id, quiet = state.quiet, party_enabled = party_enabled, show_caption = show_caption,
+    return { language = language, pet = pets[state.pet].id, quiet = state.quiet, party_enabled = party_enabled, show_caption = show_caption,
         party_wait = PARTY_WAIT_MS / 1000, party_duration = PARTY_MS / 1000,
         signature_interval = SIGNATURE_MS / 1000 }
 end
-local function apply_timing(value)
+local function apply_preferences(value)
+    language = value.language or language
     party_enabled = value.party_enabled
     show_caption = value.show_caption
     PARTY_WAIT_MS, PARTY_MS = value.party_wait * 1000, value.party_duration * 1000
@@ -114,10 +119,12 @@ local function restore()
             data.show_caption = data.show_caption == "1"
             data.party_wait, data.party_duration = tonumber(data.party_wait), tonumber(data.party_duration)
             data.signature_interval = tonumber(data.signature_interval)
+            -- A damaged or missing language must not discard otherwise valid preferences.
+            if data.language ~= "zh-CN" then data.language = "en" end
             local index = validate_settings(data)
             if index then
                 state.pet, state.quiet = index, data.quiet
-                apply_timing(data)
+                apply_preferences(data)
             end
         end
     end
@@ -125,8 +132,8 @@ local function restore()
 end
 local function save_settings(value)
     -- Only called by changed preferences, never by animation updates.
-    local raw = string.format("version=1\npet=%s\nquiet=%d\nparty_enabled=%d\nshow_caption=%d\nparty_wait=%d\nparty_duration=%d\nsignature_interval=%d\n",
-        value.pet, value.quiet and 1 or 0, value.party_enabled and 1 or 0,
+    local raw = string.format("version=1\nlanguage=%s\npet=%s\nquiet=%d\nparty_enabled=%d\nshow_caption=%d\nparty_wait=%d\nparty_duration=%d\nsignature_interval=%d\n",
+        value.language, value.pet, value.quiet and 1 or 0, value.party_enabled and 1 or 0,
         value.show_caption and 1 or 0,
         value.party_wait, value.party_duration, value.signature_interval)
     local ok, result = false, nil
@@ -207,6 +214,7 @@ function APP.configure(value)
     if not APP.running then return nil, "app_stopped" end
     local index, err = validate_settings(value)
     if not index then return nil, err end
+    if value.language == nil then value.language = language end -- v1.4 clients
     local current, changed = APP.get_settings(), false
     for name, old in pairs(current) do if value[name] ~= old then changed = true end end
     if not changed then return true end
@@ -217,7 +225,7 @@ function APP.configure(value)
     local timing_changed = current.party_enabled ~= value.party_enabled or current.party_wait ~= value.party_wait
         or current.party_duration ~= value.party_duration or current.signature_interval ~= value.signature_interval
     state.pet, state.quiet = index, value.quiet
-    apply_timing(value)
+    apply_preferences(value)
     if pet_changed then
         state.x, state.last_action = 160, nil
         load_sprites()
@@ -299,7 +307,8 @@ local function text(x, y, w, value, color, size, centered)
     text_dsc.font_handle = (size or 14) == 14 and font or nil
     lv_canvas_draw_text(canvas, round(x), round(y), round(w), value, text_dsc)
 end
-local function words(pair) return pair[font and 1 or 2] end
+local function chinese() return language == "zh-CN" and font ~= nil end
+local function words(pair) return pair[chinese() and 1 or 2] end
 local function heart(x, y, scale, color)
     dot(x - 3 * scale, y, 4 * scale, color)
     dot(x + 3 * scale, y, 4 * scale, color)
@@ -402,7 +411,7 @@ local function draw_party(theme)
     local arrival = math.min(1, state.elapsed / 1400, (PARTY_MS - state.elapsed) / 1400)
     arrival = math.max(0, arrival)
     arrival = arrival * arrival * (3 - 2 * arrival)
-    text(45, 52, 230, font and "草地小小音乐会" or "A little meadow concert", theme.text, 14, true)
+    text(45, 52, 230, chinese() and "草地小小音乐会" or "A little meadow concert", theme.text, 14, true)
     for i = 1, 3 do
         local center = 160 + (i - 2) * (112 - 14 * arrival)
         local bounce = i == 2 and math.sin(t * 4) or -math.abs(math.sin(t * 6 + i)) * 9
@@ -426,8 +435,8 @@ end
 
 local function draw_pet(theme)
     if not sprites then
-        text(20, 117, 280, font and "角色素材读取失败" or "Character artwork unavailable", theme.text, 14, true)
-        text(20, 139, 280, font and "请重新安装完整应用包" or "Please reinstall the complete app", theme.muted, 14, true)
+        text(20, 117, 280, chinese() and "角色素材读取失败" or "Character artwork unavailable", theme.text, 14, true)
+        text(20, 139, 280, chinese() and "请重新安装完整应用包" or "Please reinstall the complete app", theme.muted, 14, true)
         return
     end
     local a, t = state.action, state.elapsed / 1000
@@ -505,7 +514,7 @@ function APP.render()
     text(14, 13, 105, "chiikawa", theme.text, 16)
     box(124, 9, 111, 25, theme.panel, 12)
     dot(135, 21, 3, pet.accent)
-    text(144, 14, 84, party and (font and "伙伴时间" or "FRIENDS") or (font and pet.name or pet.en), theme.text, 14, true)
+    text(144, 14, 84, party and (chinese() and "伙伴时间" or "FRIENDS") or (chinese() and pet.name or pet.en), theme.text, 14, true)
     text(246, 14, 62, current_time(), theme.muted, 14, true)
     if party then draw_party(theme) else draw_pet(theme) end
     for i = 1, 3 do
@@ -513,20 +522,20 @@ function APP.render()
             i == state.pet and theme.text or theme.leaf, 2)
     end
     if show_caption then
-        local message = state.action == "greet" and (font and pet.hello or pet.hello_en)
+        local message = state.action == "greet" and (chinese() and pet.hello or pet.hello_en)
             or words(captions[state.action])
         if state.action == "idle" then
             message = words(hints[math.floor(state.elapsed / 3200) % #hints + 1])
         elseif state.quiet and state.action == "sleep" then
-            message = font and "静静陪你，做一个软软的梦" or "Quiet company, soft little dreams"
+            message = chinese() and "静静陪你，做一个软软的梦" or "Quiet company, soft little dreams"
         elseif party and state.elapsed >= PARTY_MS - 1600 then
-            message = font and "下次再一起玩吧！" or "Let's play together again soon!"
+            message = chinese() and "下次再一起玩吧！" or "Let's play together again soon!"
         end
         if state.clock < state.artwork_notice_until then
-            message = font and "合演素材缺失，请重新安装" or "Trio artwork missing. Reinstall app"
+            message = chinese() and "合演素材缺失，请重新安装" or "Trio artwork missing. Reinstall app"
         end
         if state.clock < state.notice_until then
-            message = font and "未能保存，下次需重新选择" or "Save failed. Please select next time"
+            message = chinese() and "未能保存，下次需重新选择" or "Save failed. Please select next time"
         end
         box(8, 214, 304, 23, theme.panel, 11)
         text(12, 218, 296, message, theme.text, 14, true)

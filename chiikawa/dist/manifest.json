@@ -1,26 +1,26 @@
 {
-  "zip_bytes": 201298,
-  "zip_sha256": "2869084af82105f06ccae81c4e63477afbb8d9c4fabaf6ddbd7c9d40e4a47ad2",
+  "zip_bytes": 202573,
+  "zip_sha256": "e18b098b5ff33c29928e76474f7d2daa84a90a4e65c57051573692e7948f60c3",
   "runtime": {
     "main.lua": {
-      "bytes": 32493,
-      "sha256": "010d0ad1e16e95406c7723b3c0f17f22f263eb088b611ed7aac24d827dc3ab43"
+      "bytes": 33128,
+      "sha256": "89c7742ed280a4c3055b58679503a804d45cb33252fa7e9c84981cac093d82a9"
     },
     "app.info": {
-      "bytes": 371,
-      "sha256": "d8360f5ae5e69cc42f34a47e46636882593ee2952852587ee7e8f30b99c03108"
+      "bytes": 388,
+      "sha256": "c803fc47024944f0615f177470e4bfff3d76a1ea732c624a099cc56bd996b937"
     },
     "info.html": {
-      "bytes": 2095,
-      "sha256": "1baff44bbf569b3aa67cb83f38655591073118c6935d77057154e7d185c29f00"
+      "bytes": 1652,
+      "sha256": "e0439417eb05f141a5af7aa76d50e3239600a01fdccaf91790e9242476193098"
     },
     "main.png": {
       "bytes": 14458,
       "sha256": "065b07c3c895d3b279e32b890a35515def2cbe8ce17b2c0aba07216674e35400"
     },
     "settings.html": {
-      "bytes": 11496,
-      "sha256": "78a9686cb19e3d21e271a3a0b5e0267317057956a8fdd71c92f04dd907fc5bd0"
+      "bytes": 15639,
+      "sha256": "5cbeb186e8033493170f80e0b75c535bc43ca6e7dbfcb6d76a024699bd67e24a"
     },
     "font/ui_14.bin": {
       "bytes": 7584,

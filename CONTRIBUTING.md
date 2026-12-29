@@ -1,24 +1,26 @@
-# 参与 HoloCubic Apps
+# Contributing to HoloCubic Apps
 
-**简体中文**　·　[English](CONTRIBUTING.en.md)
+[简体中文](CONTRIBUTING.zh-CN.md)　·　**English**
 
-欢迎报告设备兼容性问题、改进现有应用或提交新的 Lua 应用。先阅读对应应用的使用说明和[开发约定](AGENTS.md)。
+We welcome device reports, improvements and new Lua apps. Start with the app README and the [development conventions (Chinese)](AGENTS.md).
 
-## 从哪里开始
+## Repository layout
 
-| 目录 | 用途 |
+Each app has its own directory. The following paths are relative to it.
+
+| Directory | Contents |
 | --- | --- |
-| `<app-id>/package/` | SD 卡运行文件，入口为 `main.lua`，元数据为 `app.info` |
-| `<app-id>/artwork/` | 美术母版、生成记录与开发素材 |
-| `<app-id>/tools/` | 资源转换、桌面预览和打包脚本 |
-| `<app-id>/tests/` | 状态、生命周期、资源和打包测试 |
-| `<app-id>/preview/` | 浏览器预览页面、截图与动画 |
-| `<app-id>/dist/` | 可解压到 SD 卡根目录的 ZIP 和校验清单 |
-| `<app-id>/docs/` | 构建步骤、固件接口和验证范围 |
+| `package/` | Runtime files, including the entry point `main.lua` and metadata `app.info` |
+| `artwork/` | Master images, provenance and intermediate assets |
+| `tools/` | Asset conversion, preview and packaging scripts |
+| `tests/` | Behavior, lifecycle, asset and packaging tests |
+| `preview/` | Local browser preview, stills and animations |
+| `dist/` | SD card ZIP and SHA-256 manifest |
+| `docs/` | Build instructions, firmware interfaces and verification notes |
 
-## 本地测试
+## Run the tests
 
-使用 Python 3.10 或更高版本。以下命令在仓库根目录执行，可以直接使用已提交的运行素材。
+Use Python 3.10 or newer. Run these commands from the repository root with the included assets.
 
 ```sh
 python3 -m venv .venv
@@ -27,18 +29,15 @@ python3 -m venv .venv
 .venv/bin/python -m unittest discover -s chiikawa/tests -v
 ```
 
-需要重新生成素材或预览时，请按应用指南执行。两款应用使用不同的渲染方式。
+[Little Ocean](aquarium/docs/development.md) composites scenes on the desktop. [Chiikawa](chiikawa/docs/development.md) renders in Lua and requires a Chinese font for desktop previews. Rebuild the font subset after changing Chinese text. Both build guides are in Chinese.
 
-- [小小鱼缸](aquarium/docs/development.md) 在电脑上合成完整 GIF，设备只切换片段。
-- [chiikawa 桌宠](chiikawa/docs/development.md) 用 Lua 绘制画面，桌面预览依赖中文字体。修改中文文案后需要更新字体子集。
+## Submit a change
 
-## 提交改动
+- Use a lowercase directory for a new app. Match the Lua paths and ZIP prefix `apps/<app-id>/`. Update both language versions of the app catalog and README.
+- Test state transitions and error handling. Regenerate and inspect previews for visual changes. For runtime changes, check the file list and rebuild the ZIP and checksum manifest.
+- Describe what changed and how you checked it. Distinguish desktop tests, device API checks and hands-on display tests.
+- Document asset sources and permissions. Keep settings, backups, raw logs, credentials and personal paths out of Git.
 
-1. 新应用使用独立的小写目录名，保持目录、Lua 路径和 ZIP 中的 `apps/<app-id>/` 一致。同步更新[首页](README.md)的预览和下载入口。
-2. 为状态变化和异常处理补充测试。界面有变化时生成并查看预览。运行文件有变化时更新打包清单、ZIP 和 SHA-256。仅修改文档时检查链接即可。
-3. 说明改动目的、验证命令和结果。区分桌面测试、设备接口联调与物理屏幕实测。
-4. 标明新增素材来源和使用许可。请勿提交用户配置、设备备份、原始日志、凭据或本机路径。
+## Report a problem
 
-## 反馈设备问题
-
-请附应用版本、固件版本、复现步骤、预期和实际画面。鱼缸启动异常时可附 `startup.log` 中的 `mode` 与 `detail`。分享截图和日志前请遮盖设备地址、网络名称及其他个人信息。
+Include the app and firmware versions, steps to reproduce, and what you expected and observed. For aquarium startup issues, include `mode` and `detail` from `startup.log`. Redact addresses, network names and personal information.

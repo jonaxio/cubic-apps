@@ -20,6 +20,44 @@ class SettingsTests(unittest.TestCase):
         self.assertEqual(response['status'], '200 OK', response)
         return json.loads(response['body'])['settings']
 
+    def test_language_switch_persists_without_interrupting_a_visit(self):
+        sim = Simulator(saved='hachiware')
+        def texts():
+            return [a[3] for op, a in sim.ops if op == 'text']
+        self.assertEqual(self.settings(sim)['language'], 'en')
+        self.assertIn('HACHIWARE', texts())
+        sim.app.celebrate()
+        sim.advance(160)
+        self.save(sim, language='zh-CN')
+        self.assertIn('伙伴时间', texts())
+        self.assertIn('小八弹吉他，大家一起玩', texts())
+        self.assertEqual((sim.app.state.action, sim.app.state.elapsed), ('party', 160))
+        self.assertEqual(sim.sprite_reads, 2)
+        sim.reload()
+        self.assertEqual(self.settings(sim)['language'], 'zh-CN')
+        self.assertIn('小八', texts())
+        legacy_form = self.settings(sim)
+        del legacy_form['language']
+        legacy_form['party_wait'] = 99
+        sim.request('POST', '/chiikawa/api/settings', legacy_form)
+        self.assertEqual(self.settings(sim)['language'], 'zh-CN')
+        self.assertEqual(self.settings(sim)['party_wait'], 99)
+        self.save(sim, language='en')
+        self.assertTrue(all(text.isascii() for text in texts()))
+
+    def test_language_fallback_preserves_preferences(self):
+        sim = Simulator(font_available=False)
+        self.save(sim, language='zh-CN', pet='chiikawa', quiet=True, party_wait=88)
+        self.assertTrue(all(a[3].isascii() for op, a in sim.ops if op == 'text'))
+        self.assertEqual(self.settings(sim)['language'], 'zh-CN')
+        raw = sim.lua.globals().settings_saved
+        for field in ('', 'language=broken\n'):
+            restored = Simulator(settings=raw.replace('language=zh-CN\n', field))
+            values = self.settings(restored)
+            self.assertEqual((values['language'], values['pet'], values['quiet'], values['party_wait']),
+                             ('en', 'chiikawa', True, 88))
+            self.assertEqual(restored.lua.globals().writes, 0)
+
     def test_web_form_persists_all_values_and_keeps_legacy_files(self):
         sim = Simulator(saved='hachiware', quiet='0')
         self.assertEqual(self.settings(sim)['pet'], 'hachiware')
@@ -61,7 +99,7 @@ class SettingsTests(unittest.TestCase):
     def test_validation_rejects_malformed_out_of_range_and_large_requests(self):
         sim = Simulator()
         current = self.settings(sim)
-        for changes in ({'pet': '../other'}, {'quiet': 1}, {'show_caption': 'false'},
+        for changes in ({'language': 'de'}, {'language': False}, {'pet': '../other'}, {'quiet': 1}, {'show_caption': 'false'},
                         {'party_enabled': None}, {'party_wait': 29}, {'party_wait': 601},
                         {'party_duration': 4}, {'party_duration': 31},
                         {'signature_interval': 14}, {'signature_interval': 121}, {'party_wait': 31.5}):

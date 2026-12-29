@@ -1,6 +1,6 @@
 # 小小鱼缸开发指南
 
-[使用说明](../README.md) · [固件兼容性记录](../diagnostics/README.md)
+[使用说明](../README.zh-CN.md) · [固件兼容性记录](../diagnostics/README.md)
 
 ## 场景与资源
 

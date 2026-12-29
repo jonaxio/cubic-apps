@@ -1,41 +1,41 @@
 # ![HoloCubic Apps](docs/banner.svg)
 
-**简体中文**　·　[English](README.en.md)　 / 　[安装指南](#从-sd-卡安装)　·　[参与贡献](CONTRIBUTING.md)
+[简体中文](README.zh-CN.md)　·　**English**　 / 　[Install](#install-from-an-sd-card)　·　[Contribute](CONTRIBUTING.md)
 
-为 HoloCubic（ESP32-S3）制作的离线 Lua 应用合集。把安装包解压到 SD 卡，就能让桌上的小屏幕变成海水鱼缸，或让一只会弹吉他的桌宠陪你工作。
+Turn your HoloCubic into a reef aquarium or share your desk with a little companion. Both apps run offline and silently from an SD card.
 
-项目面向支持 **Lua + LVGL 普通应用**的 HoloCubic 固件，按 320×240 横屏布局。安装现成应用无需编译或刷写固件。想自己做应用，也可以从这里学习动画播放、中文字体、网页设置和 SD 卡打包。
+Designed for **ESP32-S3 HoloCubic devices with Lua and LVGL app support**, using a 320×240 landscape layout. You can install either app without building or flashing firmware. The source includes examples of animation playback, custom fonts, browser controls and SD card packaging.
 
-## 选择应用
+## Choose an app
 
-| [小小鱼缸 · Little Ocean](aquarium/README.md) | [chiikawa 桌面宠物](chiikawa/README.md) |
+| [Little Ocean](aquarium/README.md) | [Chiikawa Desktop Pet](chiikawa/README.md) |
 | :---: | :---: |
-| ![水母与热带鱼在珊瑚礁间游动](aquarium/preview/reef.gif) | ![小八弹吉他，乌萨奇和吉伊一起跳舞](chiikawa/preview/clips/hachiware-party.gif) |
-| 鱼群和水母自动巡游，偶尔有鲨鱼经过。 | 选择桌宠、查看时间，在网页上邀请伙伴合演。 |
-| [↓ 下载 v2.1.0 · 1.41 MiB](aquarium/dist/aquarium-sd.zip?raw=true) · [安装与排错](aquarium/README.md) | [↓ 下载 v1.4.0 · 197 KiB](chiikawa/dist/chiikawa-sd.zip?raw=true) · [使用与设置](chiikawa/README.md) |
+| ![Fish and jellyfish over a coral reef](aquarium/preview/reef.gif) | ![Hachiware plays guitar with Usagi and Chiikawa](chiikawa/preview/clips/hachiware-party.gif) |
+| Watch reef fish and jellyfish drift by. Look out for the shark. | A bilingual companion with a clock, group play and web settings. |
+| [↓ Download v2.1.0 · 1.41 MiB](aquarium/dist/aquarium-sd.zip?raw=true) · [Guide](aquarium/README.md) | [↓ Download v1.5.0 · 198 KiB](chiikawa/dist/chiikawa-sd.zip?raw=true) · [Guide](chiikawa/README.md) |
 
-两款应用都可以离线、静音运行。下载仓库后，在浏览器中打开 [鱼缸预览](aquarium/preview/index.html) 或 [桌宠预览](chiikawa/preview/index.html) 即可体验更多场景。请保留各自完整的 `preview/` 目录。
+To explore more scenes, download the repository and open the [aquarium preview](aquarium/preview/index.html) or [pet preview](chiikawa/preview/index.html) locally in your browser. Keep each `preview/` directory intact.
 
-## 从 SD 卡安装
+## Install from an SD card
 
-1. 下载上表中的应用 ZIP，解压到 **SD 卡根目录**。两款应用可以同时安装，合并同名的 `apps/` 目录即可。
-2. 检查入口路径。鱼缸是 `/apps/aquarium/main.lua`，桌宠是 `/apps/chiikawa/main.lua`。如果多出一层 ZIP 文件名或 `package/`，Launcher 可能找不到应用。
-3. 将卡装回设备，在 Launcher 重新扫描并打开应用。按 Home 退出。
+1. Extract the app ZIP to the **root of your SD card**. To install both apps, merge their `apps/` folders.
+2. Check for `/apps/aquarium/main.lua` or `/apps/chiikawa/main.lua`. An extra folder named after the ZIP or `package/` may prevent discovery.
+3. Insert the card, rescan apps in the Launcher and open the app. Press Home to exit.
 
-**升级时**覆盖对应应用的文件，保留桌宠的 `settings.txt`、`pet.txt` 和 `quiet.txt`。如需手动安装，将应用目录下 `package/` 的全部内容复制到卡上的 `/apps/<app-id>/`。
+**Updating?** Replace the app files and keep the pet’s `settings.txt`, `pet.txt` and `quiet.txt`. For a manual install, copy the contents of the app’s `package/` to `/apps/<app-id>/`.
 
-## 兼容性
+## Compatibility
 
-- **鱼缸**已在固件 1.208 上验证启动、片段切换和设备画面快照。若只显示静态图，请查看[启动日志说明](aquarium/README.md#日志与降级)。
-- **桌宠**已验证设备网页设置、互动和重启恢复。网页控制需要浏览器能访问正在运行桌宠的设备。
-- 320×240 是布局基准。物理屏幕观感、实际帧率和桌宠手势映射尚未真机验证。
+- **Little Ocean** has been tested on firmware 1.208 for startup, scene changes and captured frames. If the image stays still, [check the startup log](aquarium/README.md#startup-log).
+- **Chiikawa** defaults to English. Switch to Simplified Chinese in [web settings](chiikawa/README.md#settings-on-your-phone-or-computer). Browser controls require a connection to the device while the app is running.
+- The layout targets 320×240. Physical display quality, frame rate and the pet’s gesture mapping still need hands-on verification.
 
-## 开发与贡献
+## Development
 
-每个应用独立维护，`package/main.lua` 是设备入口，`dist/` 提供安装包和 SHA-256 清单。请从[贡献指南](CONTRIBUTING.md)了解目录、测试和打包流程。
+Each app has its own `package/main.lua` entry point and a `dist/` folder with the ZIP and SHA-256 manifest. See [Contributing](CONTRIBUTING.md) for the directory layout and test commands.
 
-[鱼缸开发指南](aquarium/docs/development.md) · [桌宠开发指南](chiikawa/docs/development.md) · [上游普通应用文档](https://github.com/clocteck/holocubic-apps)
+[Ocean build guide (Chinese)](aquarium/docs/development.md) · [Pet build guide (Chinese)](chiikawa/docs/development.md) · [Upstream app documentation](https://github.com/clocteck/holocubic-apps)
 
-## 项目与素材
+## Credits
 
-这是社区项目，与 HoloCubic 官方及 Chiikawa 权利方无关联。桌宠使用同人创作，角色和美术素材需单独考虑使用权限。随包提供的 Noto Sans CJK 字体子集采用 [SIL Open Font License](chiikawa/package/font/OFL-NotoSansCJK.txt)。
+This independent community project is unaffiliated with HoloCubic or the Chiikawa rights holders. The pet features fan art. Check permissions separately before reusing characters or artwork. The bundled Noto Sans CJK subset uses the [SIL Open Font License](chiikawa/package/font/OFL-NotoSansCJK.txt).

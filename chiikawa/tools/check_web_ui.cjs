@@ -11,7 +11,7 @@ const root = path.resolve(__dirname, '..');
   const page = await browser.newPage({viewport: {width: 1100, height: 1000}});
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
-  let saved = {pet: 'hachiware', quiet: false, party_enabled: true, show_caption: true,
+  let saved = {language: 'en', pet: 'hachiware', quiet: false, party_enabled: true, show_caption: true,
     party_wait: 60, party_duration: 12, signature_interval: 30};
   let posts = 0, action = null, failSave = false, online = true;
   await page.route('http://chiikawa.test/**', async route => {
@@ -24,7 +24,7 @@ const root = path.resolve(__dirname, '..');
         if (failSave) return json(500, {ok: false, error: 'save_failed'});
         saved = route.request().postDataJSON();
       }
-      return json(200, {ok: true, settings: saved, version: '1.4.0', artwork_available: true});
+      return json(200, {ok: true, settings: saved, version: '1.5.0', artwork_available: true});
     }
     if (pathname.endsWith('/api/action')) {
       action = route.request().postDataJSON().action;
@@ -39,11 +39,20 @@ const root = path.resolve(__dirname, '..');
   assert(await page.locator('[value=hachiware]').isChecked());
   assert(await page.locator('#show_caption').isChecked());
   await page.screenshot({path: path.join(root, 'preview/settings-desktop.png'), fullPage: true});
+  assert.equal(await page.locator('#language').inputValue(), 'en');
+  assert.equal(await page.locator('#save').textContent(), 'Save settings');
+  await page.setViewportSize({width: 375, height: 812});
+  await page.screenshot({path: path.join(root, 'preview/settings-mobile.png'), fullPage: true});
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+  await page.locator('#language').selectOption('zh-CN');
+  assert.equal(await page.locator('#save').textContent(), '保存设置');
+  assert.equal(posts, 0);
   await page.locator('#show_caption').uncheck();
   await page.locator('[value=chiikawa]').check();
   await page.locator('#party_wait').fill('90');
   await page.locator('#save').click();
   await page.waitForFunction(() => document.querySelector('#message').textContent.includes('已保存'));
+  assert.equal(saved.language, 'zh-CN');
   assert.equal(saved.show_caption, false);
   assert.equal(saved.pet, 'chiikawa');
   assert.equal(saved.party_wait, 90);
@@ -74,8 +83,10 @@ const root = path.resolve(__dirname, '..');
   await page.locator('#retry').click();
   await page.waitForFunction(() => !document.querySelector('#fields').disabled);
   await page.setViewportSize({width: 375, height: 812});
-  await page.screenshot({path: path.join(root, 'preview/settings-mobile.png'), fullPage: true});
+  await page.screenshot({path: path.join(root, 'preview/zh-CN/settings-mobile.png'), fullPage: true});
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+  await page.setViewportSize({width: 1100, height: 1000});
+  await page.screenshot({path: path.join(root, 'preview/zh-CN/settings-desktop.png'), fullPage: true});
   online = false;
   await page.locator('#retry').click();
   await page.waitForFunction(() => document.querySelector('#connection').textContent.includes('暂未连接'));
@@ -85,6 +96,10 @@ const root = path.resolve(__dirname, '..');
   online = true;
   await page.locator('#retry').click();
   await page.waitForFunction(() => !document.querySelector('#fields').disabled);
+  await page.locator('#language').selectOption('en');
+  await page.locator('#save').click();
+  await page.waitForFunction(() => document.querySelector('#message').textContent.includes('Saved'));
+  assert.equal(saved.language, 'en');
   assert.deepEqual(errors, []);
   await browser.close();
   console.log('Web UI passed: persistence, caption toggle, numeric validation, actions, save failure, reconnect, 375px layout.');
